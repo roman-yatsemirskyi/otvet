@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>ВІДПОВІДЬ · ОТВЕТ</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1e1008;color:#f0cf8a;font:20px/1.5 Georgia,serif;text-align:center;padding:24px;box-sizing:border-box}</style>
+</head><body><div id="m">Відкриваю помічника книги…<br>Открываю помощника книги…</div>
+<script>
+// Вечная адреса з QR-коду книги: тут лише вказівник, куди зараз переїхав помічник (файл base.txt).
+fetch('base.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(b=>{b=b.trim().replace(/\/+$/,'');
+ if(!/^https:\/\//.test(b))throw 0;location.replace(b+'/'+location.search)})
+.catch(()=>{document.getElementById('m').innerHTML='Помічник тимчасово недоступний. Спробуйте трохи пізніше.<br><br>Помощник временно недоступен. Попробуйте чуть позже.'});
+</script></body></html>
